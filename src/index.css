@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Dark theme is the default for this app — no light/dark toggle in v1.
+   Palette: zinc-950/900 backgrounds, zinc-100 text, teal accent for
+   primary actions, amber/red reserved for "near limit" / "over limit"
+   signals used throughout the summary and suggest-payer views. */
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+}
