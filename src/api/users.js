@@ -1,6 +1,6 @@
 import { request } from './client'
 
 // POST /users
-export function createUser (name) {
-  return request('/users', { method: 'POST', body: { name } })
+export function loginOrRegister(name, passkey) {
+  return request("/users", { method: "POST", body: { name, passkey } });
 }

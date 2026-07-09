@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
-import { createUser } from "../api/users";
+import { loginOrRegister } from "../api/users";
 import { useUser } from "../context/UserContext";
 
 export default function NameEntry() {
   const [name, setName] = useState("");
+  const [passkey, setPasskey] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const { setIdentity } = useUser();
@@ -13,17 +14,23 @@ export default function NameEntry() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed) {
+    const trimmedName = name.trim();
+    const trimmedPasskey = passkey.trim();
+
+    if (!trimmedName) {
       setError("Enter a name to continue.");
+      return;
+    }
+    if (!trimmedPasskey) {
+      setError("Enter a passkey to continue.");
       return;
     }
 
     setIsSubmitting(true);
     setError(null);
     try {
-      const user = await createUser(trimmed);
-      setIdentity({ userId: user.id, name: user.name });
+      const user = await loginOrRegister(trimmedName, trimmedPasskey);
+      setIdentity({ userId: user.id, name: user.name, passkey: trimmedPasskey });
       navigate("/", { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
@@ -48,6 +55,20 @@ export default function NameEntry() {
           autoFocus
           className="mt-6 w-full rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
         />
+
+        <div className="mt-4">
+          <input
+            type="text"
+            value={passkey}
+            onChange={(event) => setPasskey(event.target.value)}
+            placeholder="Pick a passkey"
+            className="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+          <p className="mt-1.5 text-xs text-zinc-500">
+            Remember this — entering the same name and passkey together again (on this device or
+            any other) brings back your trips. Changing either one starts a new identity.
+          </p>
+        </div>
 
         {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
 
