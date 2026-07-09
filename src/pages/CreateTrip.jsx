@@ -3,12 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { createTrip } from "../api/trips";
 import { useUser } from "../context/UserContext";
-
-const CATEGORIES = [
-  { key: "food", label: "Food" },
-  { key: "cabs", label: "Cabs" },
-  { key: "incidental", label: "Incidental" },
-];
+import { CATEGORIES } from "../utils/categories";
 
 export default function CreateTrip() {
   const { identity } = useUser();

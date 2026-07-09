@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getTrip } from "../api/trips";
 import { ApiError } from "../api/client";
+import TripDetailsModal from "../components/TripDetailsModal";
 import AddExpenseTab from "./trip-tabs/AddExpenseTab";
 import ExpenseListTab from "./trip-tabs/ExpenseListTab";
 import SummaryTab from "./trip-tabs/SummaryTab";
@@ -18,7 +19,7 @@ export default function TripDashboard() {
   const [trip, setTrip] = useState(null);
   const [status, setStatus] = useState("loading"); // "loading" | "ready" | "not-found" | "error"
   const [activeTab, setActiveTab] = useState("add");
-  const [copied, setCopied] = useState(false);
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,16 +48,10 @@ export default function TripDashboard() {
     };
   }, [tripId]);
 
-  async function handleCopyTripId() {
-    try {
-      await navigator.clipboard.writeText(tripId);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // Clipboard API can fail (e.g. no permission, non-secure context).
-      // Not critical enough to surface an error — the ID is still visible
-      // on screen for manual copy.
-    }
+  // Keeps local trip state in sync after limits are edited in the modal,
+  // without needing a full refetch of the trip.
+  function handleLimitsUpdated(updatedLimits) {
+    setTrip((prev) => ({ ...prev, limits: updatedLimits }));
   }
 
   if (status === "loading") {
@@ -102,11 +97,10 @@ export default function TripDashboard() {
           <p className="mt-0.5 text-xs text-zinc-500">Started {trip.start_date}</p>
 
           <button
-            onClick={handleCopyTripId}
+            onClick={() => setShowDetailsModal(true)}
             className="mt-2 flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-200"
           >
-            <span className="font-mono">{tripId.slice(0, 8)}…</span>
-            <span>{copied ? "Copied!" : "Copy Trip ID to invite friends"}</span>
+            <span>Trip details &amp; limits</span>
           </button>
         </header>
 
@@ -127,6 +121,14 @@ export default function TripDashboard() {
         </nav>
 
         <ActiveTabComponent trip={trip} />
+
+        {showDetailsModal && (
+          <TripDetailsModal
+            trip={trip}
+            onClose={() => setShowDetailsModal(false)}
+            onLimitsUpdated={handleLimitsUpdated}
+          />
+        )}
       </div>
     </div>
   );
