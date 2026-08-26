@@ -1,17 +1,17 @@
-import { useState } from "react";
-import { ApiError } from "../api/client";
-import { setTripLimits } from "../api/trips";
-import { CATEGORIES } from "../utils/categories";
-import Modal from "./Modal";
+import { useState } from 'react';
+import { ApiError } from '../api/client';
+import { setTripLimits } from '../api/trips';
+import { CATEGORIES } from '../utils/categories';
+import Modal from './Modal';
 
 export default function TripDetailsModal({ trip, onClose, onLimitsUpdated }) {
   const [limitInputs, setLimitInputs] = useState(() =>
     Object.fromEntries(
       CATEGORIES.map(({ key }) => {
         const existing = trip.limits.find((limit) => limit.category === key);
-        return [key, existing ? String(existing.daily_limit_amount) : ""];
-      }),
-    ),
+        return [key, existing ? String(existing.daily_limit_amount) : ''];
+      })
+    )
   );
   const [copied, setCopied] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -38,13 +38,13 @@ export default function TripDetailsModal({ trip, onClose, onLimitsUpdated }) {
     event.preventDefault();
     // Only send categories that have a value — matches the backend's
     // partial-update semantics for PUT .../limits (blank = leave as-is).
-    const limits = CATEGORIES.filter(({ key }) => limitInputs[key] !== "").map(({ key }) => ({
+    const limits = CATEGORIES.filter(({ key }) => limitInputs[key] !== '').map(({ key }) => ({
       category: key,
       daily_limit_amount: Number(limitInputs[key]),
     }));
 
     if (limits.length === 0) {
-      setError("Enter at least one limit to save.");
+      setError('Enter at least one limit to save.');
       return;
     }
 
@@ -82,7 +82,7 @@ export default function TripDetailsModal({ trip, onClose, onLimitsUpdated }) {
             className="mt-1 flex w-full items-center justify-between gap-2 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-left text-xs text-zinc-300 hover:border-zinc-600"
           >
             <span className="truncate font-mono">{trip.id}</span>
-            <span className="shrink-0 text-zinc-500">{copied ? "Copied!" : "Copy"}</span>
+            <span className="shrink-0 text-zinc-500">{copied ? 'Copied!' : 'Copy'}</span>
           </button>
         </div>
 
@@ -132,7 +132,7 @@ export default function TripDetailsModal({ trip, onClose, onLimitsUpdated }) {
             disabled={isSaving}
             className="mt-4 w-full rounded-lg bg-teal-500 px-4 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSaving ? "Saving…" : "Save limits"}
+            {isSaving ? 'Saving…' : 'Save limits'}
           </button>
         </form>
       </div>

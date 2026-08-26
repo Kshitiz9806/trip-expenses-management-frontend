@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useState } from "react";
-import { clearStoredIdentity, getStoredIdentity, storeIdentity } from "../utils/localIdentity";
+import { createContext, useCallback, useContext, useState } from 'react';
+import { clearStoredIdentity, getStoredIdentity, storeIdentity } from '../utils/localIdentity';
 
 const UserContext = createContext(null);
 
@@ -26,7 +26,7 @@ export function UserProvider({ children }) {
 export function useUser() {
   const ctx = useContext(UserContext);
   if (!ctx) {
-    throw new Error("useUser must be used within a UserProvider");
+    throw new Error('useUser must be used within a UserProvider');
   }
   return ctx;
 }

@@ -1,17 +1,17 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ApiError } from "../api/client";
-import { createTrip } from "../api/trips";
-import { useUser } from "../context/UserContext";
-import { CATEGORIES } from "../utils/categories";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ApiError } from '../api/client';
+import { createTrip } from '../api/trips';
+import { useUser } from '../context/UserContext';
+import { CATEGORIES } from '../utils/categories';
 
 export default function CreateTrip() {
   const { identity } = useUser();
   const navigate = useNavigate();
 
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
   const [startDate, setStartDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [limitInputs, setLimitInputs] = useState({ food: "", cabs: "", incidental: "" });
+  const [limitInputs, setLimitInputs] = useState({ food: '', cabs: '', incidental: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
@@ -23,17 +23,17 @@ export default function CreateTrip() {
     event.preventDefault();
     const trimmedName = name.trim();
     if (!trimmedName) {
-      setError("Give your trip a name.");
+      setError('Give your trip a name.');
       return;
     }
     if (!startDate) {
-      setError("Pick a start date.");
+      setError('Pick a start date.');
       return;
     }
 
     // Only send categories the user actually typed a value for — the
     // backend accepts a partial set and defaults anything omitted to 0.
-    const limits = CATEGORIES.filter(({ key }) => limitInputs[key] !== "").map(({ key }) => ({
+    const limits = CATEGORIES.filter(({ key }) => limitInputs[key] !== '').map(({ key }) => ({
       category: key,
       daily_limit_amount: Number(limitInputs[key]),
     }));
@@ -49,7 +49,7 @@ export default function CreateTrip() {
       });
       navigate(`/trips/${trip.id}`, { replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
+      setError(err instanceof ApiError ? err.message : 'Something went wrong. Try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -124,7 +124,7 @@ export default function CreateTrip() {
             disabled={isSubmitting}
             className="w-full rounded-lg bg-teal-500 px-4 py-3 font-medium text-zinc-950 transition-colors hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSubmitting ? "Creating…" : "Create trip"}
+            {isSubmitting ? 'Creating…' : 'Create trip'}
           </button>
         </form>
       </div>

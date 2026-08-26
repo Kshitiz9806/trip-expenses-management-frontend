@@ -1,5 +1,5 @@
-import { Navigate } from "react-router-dom";
-import { useUser } from "../context/UserContext";
+import { Navigate } from 'react-router-dom';
+import { useUser } from '../context/UserContext';
 
 // Inverse of RequireIdentity: if a local identity already exists, sends
 // the user to the home screen instead of letting them re-run name entry
