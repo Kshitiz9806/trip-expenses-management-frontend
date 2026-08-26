@@ -1,43 +1,43 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { getTrip } from "../api/trips";
-import { ApiError } from "../api/client";
-import TripDetailsModal from "../components/TripDetailsModal";
-import AddExpenseTab from "./trip-tabs/AddExpenseTab";
-import ExpenseListTab from "./trip-tabs/ExpenseListTab";
-import SummaryTab from "./trip-tabs/SummaryTab";
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getTrip } from '../api/trips';
+import { ApiError } from '../api/client';
+import TripDetailsModal from '../components/TripDetailsModal';
+import AddExpenseTab from './trip-tabs/AddExpenseTab';
+import ExpenseListTab from './trip-tabs/ExpenseListTab';
+import SummaryTab from './trip-tabs/SummaryTab';
 
 const TABS = [
-  { key: "add", label: "Add Expense", Component: AddExpenseTab },
-  { key: "expenses", label: "Expenses", Component: ExpenseListTab },
-  { key: "summary", label: "Summary", Component: SummaryTab },
+  { key: 'add', label: 'Add Expense', Component: AddExpenseTab },
+  { key: 'expenses', label: 'Expenses', Component: ExpenseListTab },
+  { key: 'summary', label: 'Summary', Component: SummaryTab },
 ];
 
 export default function TripDashboard() {
   const { tripId } = useParams();
 
   const [trip, setTrip] = useState(null);
-  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "not-found" | "error"
-  const [activeTab, setActiveTab] = useState("add");
+  const [status, setStatus] = useState('loading'); // "loading" | "ready" | "not-found" | "error"
+  const [activeTab, setActiveTab] = useState('add');
   const [showDetailsModal, setShowDetailsModal] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadTrip() {
-      setStatus("loading");
+      setStatus('loading');
       try {
         const data = await getTrip(tripId);
         if (!cancelled) {
           setTrip(data);
-          setStatus("ready");
+          setStatus('ready');
         }
       } catch (err) {
         if (cancelled) return;
         if (err instanceof ApiError && err.status === 404) {
-          setStatus("not-found");
+          setStatus('not-found');
         } else {
-          setStatus("error");
+          setStatus('error');
         }
       }
     }
@@ -54,7 +54,7 @@ export default function TripDashboard() {
     setTrip((prev) => ({ ...prev, limits: updatedLimits }));
   }
 
-  if (status === "loading") {
+  if (status === 'loading') {
     return (
       <div className="flex min-h-screen items-center justify-center bg-zinc-950">
         <p className="text-sm text-zinc-500">Loading trip…</p>
@@ -62,7 +62,7 @@ export default function TripDashboard() {
     );
   }
 
-  if (status === "not-found") {
+  if (status === 'not-found') {
     return (
       <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-4">
         <div className="text-center">
@@ -75,7 +75,7 @@ export default function TripDashboard() {
     );
   }
 
-  if (status === "error") {
+  if (status === 'error') {
     return (
       <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-4">
         <p className="text-sm text-red-400">Couldn't load this trip. Try again shortly.</p>
@@ -111,8 +111,8 @@ export default function TripDashboard() {
               onClick={() => setActiveTab(key)}
               className={`flex-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 activeTab === key
-                  ? "bg-teal-500 text-zinc-950"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? 'bg-teal-500 text-zinc-950'
+                  : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
               {label}

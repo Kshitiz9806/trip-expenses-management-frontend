@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Dark theme is the default for this app — no light/dark toggle in v1.
    Palette: zinc-950/900 backgrounds, zinc-100 text, teal accent for

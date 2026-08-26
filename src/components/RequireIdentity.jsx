@@ -1,5 +1,5 @@
-import { Navigate } from "react-router-dom";
-import { useUser } from "../context/UserContext";
+import { Navigate } from 'react-router-dom';
+import { useUser } from '../context/UserContext';
 
 // Wraps any route that requires a local identity to exist first.
 // Redirects to /welcome (name entry) if the device hasn't registered one.

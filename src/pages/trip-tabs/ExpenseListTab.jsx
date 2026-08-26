@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
-import { listExpenses } from "../../api/expenses";
-import { CATEGORIES, PAYMENT_TYPES } from "../../utils/categories";
-import { formatCurrency } from "../../utils/format";
+import { useEffect, useState } from 'react';
+import { listExpenses } from '../../api/expenses';
+import { CATEGORIES, PAYMENT_TYPES } from '../../utils/categories';
+import { formatCurrency } from '../../utils/format';
 
 function formatTimestamp(iso) {
-  return new Date(iso).toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
+  return new Date(iso).toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
   });
 }
 
@@ -21,18 +21,18 @@ function paymentTypeLabel(key) {
 }
 
 export default function ExpenseListTab({ trip }) {
-  const [userId, setUserId] = useState("");
-  const [category, setCategory] = useState("");
-  const [day, setDay] = useState("");
+  const [userId, setUserId] = useState('');
+  const [category, setCategory] = useState('');
+  const [day, setDay] = useState('');
 
   const [expenses, setExpenses] = useState([]);
-  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "error"
+  const [status, setStatus] = useState('loading'); // "loading" | "ready" | "error"
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadExpenses() {
-      setStatus("loading");
+      setStatus('loading');
       try {
         const data = await listExpenses(trip.id, {
           userId: userId || undefined,
@@ -41,10 +41,10 @@ export default function ExpenseListTab({ trip }) {
         });
         if (!cancelled) {
           setExpenses(data.expenses);
-          setStatus("ready");
+          setStatus('ready');
         }
       } catch {
-        if (!cancelled) setStatus("error");
+        if (!cancelled) setStatus('error');
       }
     }
 
@@ -55,13 +55,13 @@ export default function ExpenseListTab({ trip }) {
   }, [trip.id, userId, category, day]);
 
   function userName(id) {
-    return trip.users.find((user) => user.id === id)?.name ?? "Unknown";
+    return trip.users.find((user) => user.id === id)?.name ?? 'Unknown';
   }
 
   function clearFilters() {
-    setUserId("");
-    setCategory("");
-    setDay("");
+    setUserId('');
+    setCategory('');
+    setDay('');
   }
 
   const hasActiveFilters = userId || category || day;
@@ -114,19 +114,19 @@ export default function ExpenseListTab({ trip }) {
       )}
 
       {/* List */}
-      {status === "loading" && <p className="text-sm text-zinc-500">Loading expenses…</p>}
+      {status === 'loading' && <p className="text-sm text-zinc-500">Loading expenses…</p>}
 
-      {status === "error" && (
+      {status === 'error' && (
         <p className="text-sm text-red-400">Couldn't load expenses. Try again.</p>
       )}
 
-      {status === "ready" && expenses.length === 0 && (
+      {status === 'ready' && expenses.length === 0 && (
         <div className="rounded-lg border border-dashed border-zinc-800 px-4 py-6 text-center">
           <p className="text-sm text-zinc-400">No expenses match these filters.</p>
         </div>
       )}
 
-      {status === "ready" && expenses.length > 0 && (
+      {status === 'ready' && expenses.length > 0 && (
         <ul className="space-y-2">
           {expenses.map((expense) => (
             <li
@@ -142,7 +142,7 @@ export default function ExpenseListTab({ trip }) {
                     )}
                   </p>
                   <p className="mt-0.5 truncate text-xs text-zinc-500">
-                    {userName(expense.user_id)} · {paymentTypeLabel(expense.payment_type)} ·{" "}
+                    {userName(expense.user_id)} · {paymentTypeLabel(expense.payment_type)} ·{' '}
                     {formatTimestamp(expense.timestamp)}
                   </p>
                 </div>

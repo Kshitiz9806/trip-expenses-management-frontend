@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ApiError } from "../api/client";
-import { loginOrRegister } from "../api/users";
-import { useUser } from "../context/UserContext";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ApiError } from '../api/client';
+import { loginOrRegister } from '../api/users';
+import { useUser } from '../context/UserContext';
 
 export default function NameEntry() {
-  const [name, setName] = useState("");
-  const [passkey, setPasskey] = useState("");
+  const [name, setName] = useState('');
+  const [passkey, setPasskey] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const { setIdentity } = useUser();
@@ -18,11 +18,11 @@ export default function NameEntry() {
     const trimmedPasskey = passkey.trim();
 
     if (!trimmedName) {
-      setError("Enter a name to continue.");
+      setError('Enter a name to continue.');
       return;
     }
     if (!trimmedPasskey) {
-      setError("Enter a passkey to continue.");
+      setError('Enter a passkey to continue.');
       return;
     }
 
@@ -31,9 +31,9 @@ export default function NameEntry() {
     try {
       const user = await loginOrRegister(trimmedName, trimmedPasskey);
       setIdentity({ userId: user.id, name: user.name, passkey: trimmedPasskey });
-      navigate("/", { replace: true });
+      navigate('/', { replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
+      setError(err instanceof ApiError ? err.message : 'Something went wrong. Try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -65,8 +65,8 @@ export default function NameEntry() {
             className="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
           <p className="mt-1.5 text-xs text-zinc-500">
-            Remember this — entering the same name and passkey together again (on this device or
-            any other) brings back your trips. Changing either one starts a new identity.
+            Remember this — entering the same name and passkey together again (on this device or any
+            other) brings back your trips. Changing either one starts a new identity.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export default function NameEntry() {
           disabled={isSubmitting}
           className="mt-4 w-full rounded-lg bg-teal-500 px-4 py-3 font-medium text-zinc-950 transition-colors hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isSubmitting ? "Continuing…" : "Continue"}
+          {isSubmitting ? 'Continuing…' : 'Continue'}
         </button>
       </form>
     </div>

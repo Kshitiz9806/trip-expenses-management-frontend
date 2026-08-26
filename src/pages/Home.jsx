@@ -1,26 +1,26 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { listTripsForUser } from "../api/trips";
-import { useUser } from "../context/UserContext";
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { listTripsForUser } from '../api/trips';
+import { useUser } from '../context/UserContext';
 
 export default function Home() {
   const { identity, clearIdentity } = useUser();
   const [trips, setTrips] = useState([]);
-  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "error"
+  const [status, setStatus] = useState('loading'); // "loading" | "ready" | "error"
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadTrips() {
-      setStatus("loading");
+      setStatus('loading');
       try {
         const data = await listTripsForUser(identity.userId);
         if (!cancelled) {
           setTrips(data.trips);
-          setStatus("ready");
+          setStatus('ready');
         }
       } catch {
-        if (!cancelled) setStatus("error");
+        if (!cancelled) setStatus('error');
       }
     }
 
@@ -39,21 +39,17 @@ export default function Home() {
         </header>
 
         <section className="mt-8">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-            Your trips
-          </h2>
+          <h2 className="text-xs font-medium uppercase tracking-wide text-zinc-500">Your trips</h2>
 
-          {status === "loading" && (
-            <p className="mt-3 text-sm text-zinc-500">Loading trips…</p>
-          )}
+          {status === 'loading' && <p className="mt-3 text-sm text-zinc-500">Loading trips…</p>}
 
-          {status === "error" && (
+          {status === 'error' && (
             <p className="mt-3 text-sm text-red-400">
               Couldn't load your trips. Try again shortly.
             </p>
           )}
 
-          {status === "ready" && trips.length === 0 && (
+          {status === 'ready' && trips.length === 0 && (
             <div className="mt-3 rounded-lg border border-dashed border-zinc-800 px-4 py-6 text-center">
               <p className="text-sm text-zinc-400">No trips yet.</p>
               <p className="mt-1 text-xs text-zinc-500">
@@ -62,7 +58,7 @@ export default function Home() {
             </div>
           )}
 
-          {status === "ready" && trips.length > 0 && (
+          {status === 'ready' && trips.length > 0 && (
             <ul className="mt-3 space-y-2">
               {trips.map((trip) => (
                 <li key={trip.id}>

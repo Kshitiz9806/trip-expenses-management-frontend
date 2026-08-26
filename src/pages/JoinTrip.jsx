@@ -1,14 +1,14 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ApiError } from "../api/client";
-import { joinTrip } from "../api/trips";
-import { useUser } from "../context/UserContext";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ApiError } from '../api/client';
+import { joinTrip } from '../api/trips';
+import { useUser } from '../context/UserContext';
 
 export default function JoinTrip() {
   const { identity } = useUser();
   const navigate = useNavigate();
 
-  const [tripId, setTripId] = useState("");
+  const [tripId, setTripId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
@@ -16,7 +16,7 @@ export default function JoinTrip() {
     event.preventDefault();
     const trimmed = tripId.trim();
     if (!trimmed) {
-      setError("Enter a Trip ID.");
+      setError('Enter a Trip ID.');
       return;
     }
 
@@ -30,11 +30,11 @@ export default function JoinTrip() {
       navigate(`/trips/${trimmed}`, { replace: true });
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
-        setError("No trip found with that ID. Double-check it with your friend.");
+        setError('No trip found with that ID. Double-check it with your friend.');
       } else if (err instanceof ApiError && err.status === 422) {
         setError("That doesn't look like a valid Trip ID.");
       } else {
-        setError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
+        setError(err instanceof ApiError ? err.message : 'Something went wrong. Try again.');
       }
     } finally {
       setIsSubmitting(false);
@@ -73,7 +73,7 @@ export default function JoinTrip() {
             disabled={isSubmitting}
             className="w-full rounded-lg bg-teal-500 px-4 py-3 font-medium text-zinc-950 transition-colors hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSubmitting ? "Joining…" : "Join trip"}
+            {isSubmitting ? 'Joining…' : 'Join trip'}
           </button>
         </form>
       </div>
