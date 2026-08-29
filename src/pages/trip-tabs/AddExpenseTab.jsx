@@ -34,6 +34,7 @@ export default function AddExpenseTab({ trip }) {
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
   const [payerUserId, setPayerUserId] = useState(identity.userId);
+  const [date, setDate] = useState(todayISO());
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -69,6 +70,9 @@ export default function AddExpenseTab({ trip }) {
       return;
     }
 
+    const isToday = date === todayISO();
+    const timestamp = isToday ? undefined : `${date}T12:00:00.000Z`;
+
     setIsSubmitting(true);
     setSubmitError(null);
     setJustAdded(false);
@@ -79,6 +83,7 @@ export default function AddExpenseTab({ trip }) {
         paymentType,
         amount: parsedAmount,
         description: description.trim() || undefined,
+        timestamp,
       });
       setAmount('');
       setDescription('');
@@ -96,6 +101,7 @@ export default function AddExpenseTab({ trip }) {
   }
 
   async function handleSuggestPayer() {
+    if (date !== todayISO()) return; // only meaningful for expenses about to be paid today
     setSuggestionStatus('loading');
     setSuggestion(null);
     try {
@@ -164,6 +170,21 @@ export default function AddExpenseTab({ trip }) {
               </option>
             ))}
           </select>
+        </div>
+
+        <div>
+          <label className="text-xs font-medium uppercase tracking-wide text-zinc-500">Date</label>
+          <input
+            type="date"
+            value={date}
+            min={trip.start_date}
+            max={todayISO()}
+            onChange={(event) => {
+              setDate(event.target.value);
+              setSuggestion(null);
+            }}
+            className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -241,10 +262,14 @@ export default function AddExpenseTab({ trip }) {
           <button
             type="button"
             onClick={handleSuggestPayer}
-            disabled={suggestionStatus === 'loading'}
+            disabled={suggestionStatus === 'loading' || date !== todayISO()}
             className="flex-1 rounded-lg border border-zinc-700 px-4 py-3 text-sm font-medium text-zinc-100 transition-colors hover:border-zinc-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {suggestionStatus === 'loading' ? 'Checking…' : 'Who should pay?'}
+            {suggestionStatus === 'loading'
+              ? 'Checking…'
+              : date !== todayISO()
+                ? 'Only available for today'
+                : 'Who should pay?'}
           </button>
           <button
             type="submit"
